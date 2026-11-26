@@ -1120,3 +1120,53 @@ h1 span,
 .object-card span{font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .empty-results{padding:35px;text-align:center;color:#9ba4aa}
 @media(max-width:650px){.database-page{padding:0 10px}.database-title h1{font-size:32px}.database-controls{flex-wrap:wrap}.database-sort{width:100%}.database-tab{padding:11px 12px;font-size:11px}.object-grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}}
+
+/* ===== 3D BLOCK PREVIEW ===== */
+.object-card:has(.block-cube-scene) { min-height: 104px; gap: 8px; }
+.block-cube-scene {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  perspective: 220px;
+  overflow: visible;
+}
+.block-cube {
+  --cube-size: 34px;
+  position: relative;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg) rotateY(-35deg);
+  transition: transform .35s ease;
+}
+.block-cube__face {
+  position: absolute;
+  inset: 0;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #555;
+}
+.block-cube__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.block-cube__face--front { transform: translateZ(calc(var(--cube-size) / 2)); }
+.block-cube__face--side { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(.78); }
+.block-cube__face--top { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(1.12); }
+@media (hover: hover) and (pointer: fine) {
+  .object-card:hover .block-cube { animation: mineos-block-turn 5s linear infinite; }
+}
+@keyframes mineos-block-turn {
+  from { transform: rotateX(-25deg) rotateY(-35deg); }
+  to { transform: rotateX(-25deg) rotateY(325deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .object-card:hover .block-cube { animation: none !important; }
+  .block-cube { transition: none; }
+}

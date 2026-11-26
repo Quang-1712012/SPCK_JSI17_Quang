@@ -1,76 +1,44 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <title>MineOS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blocks Database | MineOS</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
+  <div class="top-bar"><span>Current for Java Edition 1.21.11</span><span>Blog　 About　 🌙　 EN (US)</span></div>
+  <header class="header"><div class="header-inner">
+    <nav class="navigation">
+      <a href="../index.html" class="nav-link">MINEOS</a>
+      <a href="tools.html" class="nav-link">🧰 Tools</a>
+      <a href="items.html" class="nav-link">⛏ Items</a>
+      <a href="blocks.html" class="nav-link active">🟫 Blocks</a>
+      <a href="mobs.html" class="nav-link">🐷 Mobs</a>
+      <a href="world.html" class="nav-link">🌳 World</a>
+    </nav>
+    <a id="mc-link" href="../login.html" class="mc-link"><span class="mc-link-icon">🔑</span>Login</a>
+  </div></header>
 
-    <!-- TOP BAR -->
-    <div class="top-bar">
-        <span>Current for Java 1.21 & Bedrock</span>
-        <span>Blog　 About　 🌙　 EN (US)</span>
-    </div>
-
-    <!-- NAVIGATION -->
-    <header class="header">
-        <div class="header-inner">
-
-            <nav class="navigation">
-                <a href="../index.html" class="nav-link">MINEOS</a>
-                <a href="tools.html" class="nav-link">🧰 Tools</a>
-                <a href="items.html" class="nav-link">⛏ Items</a>
-                <a href="blocks.html" class="nav-link active">🟫 Blocks</a>
-                <a href="mobs.html" class="nav-link">🐷 Mobs</a>
-                <a href="world.html" class="nav-link">🌳 World</a>
-            </nav>
-
-            <button class="header-search" onclick="document.getElementById('searchInput').focus()">
-                ⌕ Search
-            </button>
-            <a id="mc-link" href="login.html" class="mc-link">
-                <span class="mc-link-icon">🔑</span>
-                Login
-            </a>
-
-        </div>
-    </header>
-
-
-
-
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        Minecraft Search UI Demo · Built with HTML & CSS
-    </footer>
-
-    <!-- SEARCH INTERACTION -->
-    <script>
-        const searchForm = document.getElementById("searchForm");
-        const searchInput = document.getElementById("searchInput");
-
-        searchForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            const keyword = searchInput.value.trim();
-
-            if (!keyword) {
-                searchInput.focus();
-                return;
-            }
-
-            alert("Bạn đang tìm kiếm: " + keyword);
-
-            // Có thể thay alert bằng chức năng tìm kiếm dữ liệu Minecraft.
-        });
-    </script>
-
+  <main class="database-page">
+    <div class="database-title"><h1>Blocks</h1><span class="entry-count" id="entryCount">Loading...</span></div>
+    <section class="database-panel">
+      <div class="database-tabs" id="categoryTabs" aria-label="Block categories"></div>
+      <p class="database-description">Browse Minecraft blocks by category. Search by block name, material or ID.</p>
+      <div class="database-controls">
+        <input class="database-filter" id="blockSearch" type="search" placeholder="⌕  Filter blocks..." autocomplete="off">
+        <select class="database-sort" id="blockSort" aria-label="Sort blocks">
+          <option value="default">☰ Sort: Default</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="name-desc">Name: Z–A</option>
+          <option value="id-asc">ID: Low to high</option>
+          <option value="hardness-desc">Hardness: High to low</option>
+        </select>
+      </div>
+      <div class="database-results" id="blockGroups" aria-live="polite"><div class="empty-results">Loading block database...</div></div>
+    </section>
+  </main>
+  <footer class="footer">MineOS · Minecraft Java Edition 1.21.11 Database</footer>
+  <script type="module" src="../js/blocks-page.js"></script>
 </body>
-
 </html>
