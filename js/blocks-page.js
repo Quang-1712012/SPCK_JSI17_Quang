@@ -30,10 +30,12 @@ function categoryOf(block) {
 
 const normalizedBlocks = blocks.filter(block => !ignored.has(block.name)).map(block => ({ ...block, category: categoryOf(block) }));
 let activeCategory = "all";
-
-function displayName(name) {
-  return name.replaceAll("_", " ").replace(/\b\w/g, letter => letter.toUpperCase());
-}
+const BATCH_SIZE = 18;
+let filteredBlocks = [];
+let nextIndex = 0;
+let groupElements = new Map();
+let loadObserver = null;
+let isAppending = false;
 
 function renderTabs() {
   $("#categoryTabs").innerHTML = categories.map(category => `
@@ -41,46 +43,116 @@ function renderTabs() {
   $("#categoryTabs").querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
     renderTabs();
-    renderBlocks();
+    prepareBlocks();
   }));
 }
 
-function renderBlocks() {
+function makeCard(block) {
+  const card = document.createElement("a");
+  card.className = "object-card";
+  card.href = `block.html?id=${encodeURIComponent(block.name)}`;
+  card.title = block.displayName;
+  card.innerHTML = `${blockCubeMarkup(block.name, block.displayName)}<span>${block.displayName}</span>`;
+  return card;
+}
+
+function disconnectLoader() {
+  if (loadObserver) loadObserver.disconnect();
+  loadObserver = null;
+}
+
+function prepareBlocks() {
+  disconnectLoader();
+  nextIndex = 0;
+  isAppending = false;
+
   const keyword = $("#blockSearch").value.trim().toLocaleLowerCase();
   const sort = $("#blockSort").value;
-  let filtered = normalizedBlocks.filter(block =>
+  filteredBlocks = normalizedBlocks.filter(block =>
     (activeCategory === "all" || block.category === activeCategory) &&
     (block.name.includes(keyword) || block.displayName.toLocaleLowerCase().includes(keyword) || String(block.id).includes(keyword) || String(block.material ?? "").toLowerCase().includes(keyword))
   );
 
-  if (sort === "name-asc") filtered.sort((a,b) => a.displayName.localeCompare(b.displayName));
-  if (sort === "name-desc") filtered.sort((a,b) => b.displayName.localeCompare(a.displayName));
-  if (sort === "id-asc") filtered.sort((a,b) => a.id - b.id);
-  if (sort === "hardness-desc") filtered.sort((a,b) => (b.hardness ?? -1) - (a.hardness ?? -1));
+  if (sort === "name-asc") filteredBlocks.sort((a,b) => a.displayName.localeCompare(b.displayName));
+  if (sort === "name-desc") filteredBlocks.sort((a,b) => b.displayName.localeCompare(a.displayName));
+  if (sort === "id-asc") filteredBlocks.sort((a,b) => a.id - b.id);
+  if (sort === "hardness-desc") filteredBlocks.sort((a,b) => (b.hardness ?? -1) - (a.hardness ?? -1));
 
-  $("#entryCount").textContent = `${filtered.length} entries`;
-  if (!filtered.length) {
-    $("#blockGroups").innerHTML = '<div class="empty-results">No blocks found. Try another keyword.</div>';
+  $("#entryCount").textContent = `${filteredBlocks.length} entries`;
+  groupElements = new Map();
+  const results = $("#blockGroups");
+  results.innerHTML = "";
+
+  if (!filteredBlocks.length) {
+    results.innerHTML = '<div class="empty-results">No blocks found. Try another keyword.</div>';
     return;
   }
 
   const grouped = activeCategory === "all"
-    ? categories.filter(category => category.id !== "all").map(category => ({ ...category, entries: filtered.filter(block => block.category === category.id) })).filter(group => group.entries.length)
-    : [{ label: categories.find(category => category.id === activeCategory)?.label ?? "Blocks", entries: filtered }];
+    ? categories.filter(category => category.id !== "all").map(category => ({ ...category, entries: filteredBlocks.filter(block => block.category === category.id) })).filter(group => group.entries.length)
+    : [{ id: activeCategory, label: categories.find(category => category.id === activeCategory)?.label ?? "Blocks", entries: filteredBlocks }];
 
-  $("#blockGroups").innerHTML = grouped.map(group => `
-    <details class="database-group" open>
-      <summary>${group.label.toUpperCase()} <span>${group.entries.length} entries</span></summary>
-      <div class="object-grid">${group.entries.map(block => `
-        <a class="object-card" href="block.html?id=${encodeURIComponent(block.name)}" title="${block.displayName}">
-          ${blockCubeMarkup(block.name, block.displayName)}
-          <span>${block.displayName}</span>
-        </a>`).join("")}
-      </div>
-    </details>`).join("");
+  for (const group of grouped) {
+    const details = document.createElement("details");
+    details.className = "database-group";
+    details.open = true;
+    const summary = document.createElement("summary");
+    summary.innerHTML = `${group.label.toUpperCase()} <span>${group.entries.length} entries</span>`;
+    const grid = document.createElement("div");
+    grid.className = "object-grid";
+    details.append(summary, grid);
+    results.append(details);
+    groupElements.set(group.id, grid);
+  }
+
+  // A single sentinel loads the next group of cards as the visitor scrolls.
+  const sentinel = document.createElement("div");
+  sentinel.className = "blocks-load-sentinel";
+  sentinel.setAttribute("aria-hidden", "true");
+  results.append(sentinel);
+
+  if ("IntersectionObserver" in window) {
+    loadObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) appendNextBatch();
+    }, { rootMargin: "700px 0px" });
+    loadObserver.observe(sentinel);
+  }
+
+  // Always paint the first batch immediately; remaining batches are appended progressively.
+  appendNextBatch();
 }
 
-$("#blockSearch").addEventListener("input", renderBlocks);
-$("#blockSort").addEventListener("change", renderBlocks);
+function appendNextBatch() {
+  if (isAppending || nextIndex >= filteredBlocks.length) return;
+  isAppending = true;
+  const end = Math.min(nextIndex + BATCH_SIZE, filteredBlocks.length);
+  const fragments = new Map();
+  for (const [groupId] of groupElements) fragments.set(groupId, document.createDocumentFragment());
+
+  for (; nextIndex < end; nextIndex++) {
+    const block = filteredBlocks[nextIndex];
+    const fragment = fragments.get(block.category);
+    if (fragment) fragment.append(makeCard(block));
+  }
+  for (const [groupId, fragment] of fragments) groupElements.get(groupId).append(fragment);
+  isAppending = false;
+
+  const sentinel = $(".blocks-load-sentinel");
+  if (nextIndex >= filteredBlocks.length) {
+    disconnectLoader();
+    sentinel?.remove();
+  } else if (loadObserver && sentinel) {
+    // Re-observe after appending: if the sentinel is still near the viewport,
+    // the next batch can load without requiring an extra scroll gesture.
+    loadObserver.unobserve(sentinel);
+    loadObserver.observe(sentinel);
+  } else if (!loadObserver) {
+    // Older browser fallback: yield between batches so the page remains responsive.
+    setTimeout(appendNextBatch, 40);
+  }
+}
+
+$("#blockSearch").addEventListener("input", prepareBlocks);
+$("#blockSort").addEventListener("change", prepareBlocks);
 renderTabs();
-renderBlocks();
+prepareBlocks();
