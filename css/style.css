@@ -1054,6 +1054,7 @@ h1 span,
         animation-duration: .01ms !important;
     }
 }
+
 #main-navbar {
     display: flex;
     align-items: center;
@@ -1094,85 +1095,304 @@ h1 span,
 }
 
 /* ===== DATABASE LISTING (Items) ===== */
-.database-page{max-width:1360px;margin:28px auto 64px;padding:0 22px;color:var(--text)}
-.database-title{display:flex;align-items:center;gap:16px;margin:0 0 28px}
-.database-title h1{font-size:42px;line-height:1.1;margin:0;font-weight:800}
-.entry-count{padding:8px 13px;border:2px solid #303438;background:#111315;color:#d7dce0;font:700 13px monospace}
-.database-panel{border:2px solid #292d30;background:#1b1e20;box-shadow:0 2px 0 #0b0c0d}
-.database-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid #101214;background:#202326}
-.database-tab{border:0;border-right:2px solid #111416;border-bottom:3px solid transparent;background:#25292c;color:#aeb4ba;padding:13px 18px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
-.database-tab:hover{color:#fff;background:#303538}
-.database-tab.active{color:#fff;border-bottom-color:var(--green);background:#171a1c}
-.database-description{padding:17px 18px 7px;color:#b9c1c8;font-size:14px}
-.database-controls{display:flex;gap:10px;padding:0 18px 16px;align-items:center}
-.database-filter{flex:1;min-width:160px;background:#111416;border:2px solid #343a3e;color:#fff;padding:12px 14px;font:inherit;outline:none}
-.database-filter:focus{border-color:var(--green)}
-.database-sort{background:#111416;border:2px solid #343a3e;color:#dce1e5;padding:11px 13px;font-weight:700}
-.database-results{padding:0 18px 20px}
-.database-group{border:2px solid #303438;margin-top:12px;background:#171a1c}
-.database-group summary{list-style:none;cursor:pointer;padding:12px 15px;background:#25292c;font-weight:800;letter-spacing:.05em;color:#c5cbd0}
-.database-group summary::-webkit-details-marker{display:none}
-.database-group summary span{font-size:11px;color:#8f989f;font-weight:600;margin-left:8px}
-.object-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:5px;padding:9px}
-.object-card{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:7px 4px;border:2px solid #303438;background:#111416;color:#d7dce0;text-decoration:none;transition:border-color .12s,background .12s}
-.object-card:hover{border-color:var(--green);background:#202629}
-.object-card img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
-.object-card span{font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
-.empty-results{padding:35px;text-align:center;color:#9ba4aa}
-@media(max-width:650px){.database-page{padding:0 10px}.database-title h1{font-size:32px}.database-controls{flex-wrap:wrap}.database-sort{width:100%}.database-tab{padding:11px 12px;font-size:11px}.object-grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}}
+.database-page {
+    max-width: 1360px;
+    margin: 28px auto 64px;
+    padding: 0 22px;
+    color: var(--text)
+}
+
+.database-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 28px
+}
+
+.database-title h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0;
+    font-weight: 800
+}
+
+.entry-count {
+    padding: 8px 13px;
+    border: 2px solid #303438;
+    background: #111315;
+    color: #d7dce0;
+    font: 700 13px monospace
+}
+
+.database-panel {
+    border: 2px solid #292d30;
+    background: #1b1e20;
+    box-shadow: 0 2px 0 #0b0c0d
+}
+
+.database-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 2px solid #101214;
+    background: #202326
+}
+
+.database-tab {
+    border: 0;
+    border-right: 2px solid #111416;
+    border-bottom: 3px solid transparent;
+    background: #25292c;
+    color: #aeb4ba;
+    padding: 13px 18px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer
+}
+
+.database-tab:hover {
+    color: #fff;
+    background: #303538
+}
+
+.database-tab.active {
+    color: #fff;
+    border-bottom-color: var(--green);
+    background: #171a1c
+}
+
+.database-description {
+    padding: 17px 18px 7px;
+    color: #b9c1c8;
+    font-size: 14px
+}
+
+.database-controls {
+    display: flex;
+    gap: 10px;
+    padding: 0 18px 16px;
+    align-items: center
+}
+
+.database-filter {
+    flex: 1;
+    min-width: 160px;
+    background: #111416;
+    border: 2px solid #343a3e;
+    color: #fff;
+    padding: 12px 14px;
+    font: inherit;
+    outline: none
+}
+
+.database-filter:focus {
+    border-color: var(--green)
+}
+
+.database-sort {
+    background: #111416;
+    border: 2px solid #343a3e;
+    color: #dce1e5;
+    padding: 11px 13px;
+    font-weight: 700
+}
+
+.database-results {
+    padding: 0 18px 20px
+}
+
+.database-group {
+    border: 2px solid #303438;
+    margin-top: 12px;
+    background: #171a1c
+}
+
+.database-group summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 15px;
+    background: #25292c;
+    font-weight: 800;
+    letter-spacing: .05em;
+    color: #c5cbd0
+}
+
+.database-group summary::-webkit-details-marker {
+    display: none
+}
+
+.database-group summary span {
+    font-size: 11px;
+    color: #8f989f;
+    font-weight: 600;
+    margin-left: 8px
+}
+
+.object-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 5px;
+    padding: 9px
+}
+
+.object-card {
+    min-width: 0;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 4px;
+    border: 2px solid #303438;
+    background: #111416;
+    color: #d7dce0;
+    text-decoration: none;
+    transition: border-color .12s, background .12s
+}
+
+.object-card:hover {
+    border-color: var(--green);
+    background: #202629
+}
+
+.object-card img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    image-rendering: pixelated
+}
+
+.object-card span {
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere
+}
+
+.empty-results {
+    padding: 35px;
+    text-align: center;
+    color: #9ba4aa
+}
+
+@media(max-width:650px) {
+    .database-page {
+        padding: 0 10px
+    }
+
+    .database-title h1 {
+        font-size: 32px
+    }
+
+    .database-controls {
+        flex-wrap: wrap
+    }
+
+    .database-sort {
+        width: 100%
+    }
+
+    .database-tab {
+        padding: 11px 12px;
+        font-size: 11px
+    }
+
+    .object-grid {
+        grid-template-columns: repeat(auto-fill, minmax(58px, 1fr))
+    }
+}
 
 
 
 /* ===== MINEOS BLOCK 3D PREVIEW: COMPLETE SIX-SIDED CUBE ===== */
-.object-card:has(.block-cube-scene) { min-height: 104px; gap: 8px; }
+.object-card:has(.block-cube-scene) {
+    min-height: 104px;
+    gap: 8px;
+}
+
 .block-cube-scene {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  display: grid;
-  place-items: center;
-  perspective: 220px;
-  overflow: visible;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: grid;
+    place-items: center;
+    perspective: 220px;
+    overflow: visible;
 }
+
 .block-cube {
-  --cube-size: 34px;
-  position: relative;
-  width: var(--cube-size);
-  height: var(--cube-size);
-  transform-style: preserve-3d;
-  transform: rotateX(-25deg) rotateY(-35deg);
-  transform-origin: center;
+    --cube-size: 34px;
+    position: relative;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    transform-style: preserve-3d;
+    transform: rotateX(-25deg) rotateY(-35deg);
+    transform-origin: center;
 }
+
 .block-cube__face {
-  position: absolute;
-  inset: 0;
-  width: var(--cube-size);
-  height: var(--cube-size);
-  overflow: hidden;
-  backface-visibility: hidden;
-  background: #555;
+    position: absolute;
+    inset: 0;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    overflow: hidden;
+    backface-visibility: hidden;
+    background: #555;
 }
+
 .block-cube__face img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  image-rendering: pixelated;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
 }
-.block-cube__face--front  { transform: translateZ(calc(var(--cube-size) / 2)); }
-.block-cube__face--back   { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(.72); }
-.block-cube__face--right  { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(.78); }
-.block-cube__face--left   { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(.68); }
-.block-cube__face--top    { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(1.12); }
-.block-cube__face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); filter: brightness(.58); }
+
+.block-cube__face--front {
+    transform: translateZ(calc(var(--cube-size) / 2));
+}
+
+.block-cube__face--back {
+    transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2));
+    filter: brightness(.72);
+}
+
+.block-cube__face--right {
+    transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
+    filter: brightness(.78);
+}
+
+.block-cube__face--left {
+    transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));
+    filter: brightness(.68);
+}
+
+.block-cube__face--top {
+    transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
+    filter: brightness(1.12);
+}
+
+.block-cube__face--bottom {
+    transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));
+    filter: brightness(.58);
+}
+
 /* Keep hover rotation working in desktop browsers and Electron. */
 .object-card:hover .block-cube,
 .object-card:focus-visible .block-cube {
-  animation: mineos-block-turn 22s linear infinite;
+    animation: mineos-block-turn 22s linear infinite;
 }
+
 @keyframes mineos-block-turn {
-  from { transform: rotateX(-25deg) rotateY(-35deg); }
-  to   { transform: rotateX(-25deg) rotateY(325deg); }
+    from {
+        transform: rotateX(-25deg) rotateY(-35deg);
+    }
+
+    to {
+        transform: rotateX(-25deg) rotateY(325deg);
+    }
 }
 
 
@@ -1180,6 +1400,160 @@ h1 span,
 
 
 /* MineOS progressive block loading: retain the full category layout. */
-.blocks-load-sentinel { width: 100%; height: 1px; pointer-events: none; }
+.blocks-load-sentinel {
+    width: 100%;
+    height: 1px;
+    pointer-events: none;
+}
+
 .object-card:hover .block-cube,
-.object-card:focus-visible .block-cube { animation: mineos-block-turn 22s linear infinite; }
+.object-card:focus-visible .block-cube {
+    animation: mineos-block-turn 22s linear infinite;
+}
+
+/* BLOCK CRAFTING */
+
+.craft-recipe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 24px;
+    background: #111416;
+    border: 2px solid #303438;
+    margin-top: 16px;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 58px);
+    gap: 5px;
+    padding: 8px;
+    background: #25292d;
+    border: 2px solid #454b50;
+}
+
+.craft-slot {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: #171a1d;
+    border: 2px solid #454b50;
+    box-sizing: border-box;
+}
+
+.craft-slot img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.craft-slot[href]:hover {
+    background: #353b40;
+    border-color: #aab2b8;
+}
+
+.craft-arrow {
+    font-size: 32px;
+    color: #aab2b8;
+}
+
+.craft-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #e5e9ec;
+}
+
+/* CRAFTING TABLE */
+
+.craft-section {
+    text-align: center;
+}
+
+.craft-section h3,
+.craft-result h3 {
+    color: #aab2b8;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(3, 64px);
+    gap: 4px;
+    padding: 8px;
+    background: #25292d;
+    border: 3px solid #454b50;
+    box-shadow: inset 0 0 0 2px #171a1d;
+}
+
+.craft-slot {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    background: #171a1d;
+    border: 2px solid #454b50;
+    box-sizing: border-box;
+}
+
+.craft-slot img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.craft-slot:hover {
+    background: #353b40;
+    border-color: #aab2b8;
+}
+
+.craft-arrow {
+    font-size: 36px;
+    color: #aab2b8;
+}
+
+.craft-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.craft-result strong {
+    color: #e5e9ec;
+    text-align: center;
+}
+
+.craft-result small {
+    color: #aab2b8;
+}
+
+@media (max-width: 480px) {
+    .craft-recipe {
+        gap: 16px;
+    }
+
+    .craft-grid {
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(3, 52px);
+    }
+
+    .craft-slot {
+        width: 52px;
+        height: 52px;
+    }
+
+    .craft-slot img {
+        width: 40px;
+        height: 40px;
+    }
+}
