@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineOS · Mob 3D Test</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .mob-lab {
+            max-width: 1100px;
+            margin: 42px auto;
+            padding: 0 22px;
+        }
+
+        .mob-lab h1 {
+            margin: 0 0 8px;
+        }
+
+        .mob-lab-intro {
+            color: #9aa0a6;
+            margin-bottom: 22px;
+        }
+
+        .mob-viewer-card {
+            overflow: hidden;
+            border: 1px solid #383b40;
+            border-radius: 14px;
+            background: #202124;
+        }
+
+        #mob-viewer {
+            width: 100%;
+            height: min(66vh, 570px);
+            min-height: 380px;
+            touch-action: none;
+        }
+
+        #mob-viewer canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #mob-viewer canvas:active {
+            cursor: grabbing;
+        }
+
+        #mob-status {
+            padding: 14px 18px;
+            color: #c7cbd1;
+            border-top: 1px solid #383b40;
+            font-size: 14px;
+        }
+
+        .mob-lab-note {
+            color: #9aa0a6;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <span>Current for Java 1.21 & Bedrock</span>
+        <span>Blog　 About　 🌙　 EN (US)</span>
+    </div>
+    <header class="header">
+        <div class="header-inner">
+            <nav class="navigation">
+                <a href="../index.html" class="nav-link">MINEOS</a>
+                <a href="tools.html" class="nav-link">🧰 Tools</a>
+                <a href="items.html" class="nav-link">⛏ Items</a>
+                <a href="blocks.html" class="nav-link">🟫 Blocks</a>
+                <a href="mobs.html" class="nav-link active">🐷 Mobs</a>
+                <a href="world.html" class="nav-link">🌳 World</a>
+            </nav>
+        </div>
+    </header>
+    <main class="mob-lab">
+        <h1>Mob 3D Renderer</h1>
+        <p class="mob-lab-intro">Kiểm thử mô hình Zombie dựng từ texture PNG 64×64 và UV Mapping.</p>
+        <section class="mob-viewer-card">
+            <div id="mob-viewer"></div>
+            <div id="mob-status" role="status">Đang khởi tạo Three.js…</div>
+        </section>
+        <p class="mob-lab-note">Điều khiển: kéo chuột để xoay · lăn chuột để phóng to/thu nhỏ.</p>
+    </main>
+    <script type="module" src="../js/mob-renderer/mob-viewer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,3 @@
+Ban ZIP nay bo qua toan bo thu muc assets/ de giam dung luong.
+Chi giu lai texture Zombie can thiet cho renderer tai js/mob-renderer/textures/zombie.png.
+Neu can chay cac phan khac cua MineOS phu thuoc assets/, hay copy assets/ tu ban project day du vao thu muc goc.
